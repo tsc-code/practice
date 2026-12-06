@@ -1856,7 +1856,7 @@ new Vue({
             this.$message.success('已掌握，从强化列表移除');
             this.$nextTick(this.clampIndex);
           } else {
-            this.$message.info('还需连续答对 ' + this.wrongReinforce[q._id] + ' 次');
+            this.$message.warning('还需连续答对 ' + this.wrongReinforce[q._id] + ' 次');
             this.goNext();
           }
           this.showFeedback(correct, q, ua);
@@ -1962,12 +1962,12 @@ new Vue({
     /* ---------- 导航 ---------- */
     prevQuestion: function () {
       if (this.currentIndex > 0) this.currentIndex--;
-      else this.$message.info('已经是第一题了');
+      else this.$message.warning('已经是第一题了');
     },
 
     nextQuestion: function () {
       if (this.currentIndex < this.filteredQuestions.length - 1) this.currentIndex++;
-      else this.$message.info('已经是最后一题了');
+      else this.$message.warning('已经是最后一题了');
     },
 
     /* 内部翻页：到末尾时回到第一题（强化模式用） */
@@ -2058,7 +2058,7 @@ new Vue({
       var idx = this.collections.indexOf(q._id);
       if (idx >= 0) {
         this.collections.splice(idx, 1);
-        this.$message.info('已取消收藏');
+        this.$message.warning('已取消收藏');
       } else {
         this.collections.push(q._id);
         this.$message.success('已收藏');
@@ -2094,8 +2094,8 @@ new Vue({
       this.restoreAnswerState();
       var self = this;
       this.$nextTick(function () {
-        if (view === 'wrong' && !self.filteredQuestions.length) self.$message.info('当前没有错题');
-        if (view === 'collected' && !self.filteredQuestions.length) self.$message.info('当前没有收藏题目');
+        if (view === 'wrong' && !self.filteredQuestions.length) self.$message.warning('当前没有错题');
+        if (view === 'collected' && !self.filteredQuestions.length) self.$message.warning('当前没有收藏题目');
       });
     },
 
@@ -2192,7 +2192,7 @@ new Vue({
     copyText: function (text) {
       var vm = this;
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () { vm.$message.info('题干已复制'); }).catch(function () {});
+        navigator.clipboard.writeText(text).then(function () { vm.$message.success('题干已复制'); }).catch(function () {});
       }
     },
 
@@ -2333,7 +2333,7 @@ new Vue({
       this.settings.theme = next;
       localStorage.setItem('theme', next);
       this.applyTheme();
-      this.$message.info('主题：' + { auto: '自动', light: '浅色', dark: '深色' }[next]);
+      this.$message.success('主题：' + { auto: '跟随系统', light: '浅色', dark: '深色' }[next]);
     },
     /* 打开导入菜单 */
     openImportMenu: function () { 
