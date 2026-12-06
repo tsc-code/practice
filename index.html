@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ============================================================
-  刷题助手 · 采用 Element UI 设计（单文件 / 静态预览）
+  复习助手 · 采用 Element UI 设计（单文件 / 静态预览）
   ------------------------------------------------------------
   说明：
   1. 本文件用于 UI 方案预览，已对接真实业务逻辑；
@@ -15,7 +15,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>刷题助手</title>
+<title>复习助手</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
 <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/element-ui/2.15.14/theme-chalk/index.css">
 <style>
@@ -613,8 +613,8 @@ body.app-dark .el-alert__description{color:#cbd5e1}
       <div class="brand">
         <div class="brand-logo" title="打开设置" style="cursor:pointer" @click="showSettings = true"><i class="el-icon-edit-outline"></i></div>
         <div class="brand-main">
-          <h1>刷题助手</h1>
-          <span class="brand-sub">智能刷题 · 高效提分</span>
+          <h1>复习助手</h1>
+          <span class="brand-sub">课程复习 | 知识点练习 | 自主评测</span>
         </div>
         <el-tag size="mini" type="primary" effect="plain" class="file-tag" :title="currentFileName">{{ displayFileName }}</el-tag>
       </div>
@@ -803,8 +803,8 @@ body.app-dark .el-alert__description{color:#cbd5e1}
       </el-card>
 
       <!-- 空状态：筛选无结果 -->
-      <el-card v-else shadow="never" class="question-card">
-        <el-empty :description="questions.length ? '没有找到符合条件的题目，试试调整筛选条件' : '还没有导入题库，请从左侧菜单导入'" :image-size="96"></el-empty>
+      <el-card v-else shadow="never" class="question-card" @click.native="openImportMenu">
+        <el-empty :description="questions.length ? '没有找到符合条件的题目，试试调整筛选条件' : '还未导入题库，请从左侧菜单导入题库'" :image-size="96"></el-empty>
       </el-card>
 
       <!-- 解析卡（演示：提交后出现） -->
@@ -863,9 +863,9 @@ body.app-dark .el-alert__description{color:#cbd5e1}
     </aside>
   </div>
 
-  <footer class="app-footer only-desktop">
+  <!-- <footer class="app-footer only-desktop">
     课程复习 | 知识点练习 | 自主评测
-  </footer>
+  </footer> -->
 
   <!-- ==================== 移动端底部操作栏 ==================== -->
   <div class="mobile-bar">
@@ -1114,7 +1114,7 @@ body.app-dark .el-alert__description{color:#cbd5e1}
 <script src="https://cdn.bootcdn.net/ajax/libs/element-ui/2.15.14/index.js"></script>
 <script>
 /* ============================================================
-   刷题助手 · Element UI 版业务逻辑
+   复习助手 · Element UI 版业务逻辑
    数据流：Excel/CSV 导入 → 规范化题目 → Vue 渲染 → 判分 → 本地持久化
    ============================================================ */
 
@@ -2333,6 +2333,15 @@ new Vue({
       localStorage.setItem('theme', next);
       this.applyTheme();
       this.$message.info('主题：' + { auto: '自动', light: '浅色', dark: '深色' }[next]);
+    },
+    /* 打开导入菜单 */
+    openImportMenu: function () { 
+      if( this.questions.length){
+        return;
+      }else{
+        this.showMenuDrawer = true; 
+      }
+      console.log(this.showMenuDrawer);
     }
   }
 });
