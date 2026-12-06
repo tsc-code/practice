@@ -97,8 +97,9 @@ button{font-family:inherit}
 .side-card,.nav-card{border-radius:var(--radius)!important;border:1px solid var(--border)!important;background:#fff}
 .aside-title{
   display:flex;align-items:center;gap:8px;
-  font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--text-sec);
-  padding:2px 8px 10px;
+  font-size:14px;font-weight:600;letter-spacing:.5px;color:var(--text-main);
+  padding:8px 8px 10px;
+  border-bottom:1px solid var(--border);
 }
 
 /* 1) 卡片限高：视口高度 减去 sticky 顶部偏移78px 再减去底部留白(约18px) */
@@ -614,7 +615,7 @@ body.app-dark .el-alert__description{color:#cbd5e1}
         <div class="brand-logo" title="打开设置" style="cursor:pointer" @click="showSettings = true"><i class="el-icon-edit-outline"></i></div>
         <div class="brand-main">
           <h1>复习助手</h1>
-          <span class="brand-sub">课程复习 | 知识点练习 | 自主评测</span>
+          <span class="brand-sub">知识点复习 | 知识点练习 | 备考测试</span>
         </div>
         <el-tag size="mini" type="primary" effect="plain" class="file-tag" :title="currentFileName">{{ displayFileName }}</el-tag>
       </div>
@@ -647,33 +648,33 @@ body.app-dark .el-alert__description{color:#cbd5e1}
     <!-- 左侧菜单（桌面端） -->
     <aside class="app-aside">
       <el-card shadow="never" class="side-card" :body-style="{ padding: '8px' }">
-        <div class="aside-title"><i class="el-icon-folder-opened"></i> 菜单导航</div>
+        <div class="aside-title"><i class="el-icon-notebook-2"></i> 菜单导航</div>
         <el-menu class="side-menu" :default-active="activeFilter" :default-openeds="['library']" @select="onMenuSelect">
           <el-submenu index="import">
             <template slot="title"><i class="el-icon-download"></i><span>题库导入</span></template>
-            <el-menu-item index="import-local">导入本地题库</el-menu-item>
-            <el-menu-item index="import-enc">导入加密题库</el-menu-item>
-            <el-menu-item index="import-url">导入 URL 题库</el-menu-item>
+            <el-menu-item index="import-local"><i class="el-icon-box"></i>导入本地题库</el-menu-item>
+            <el-menu-item index="import-enc"><i class="el-icon-lock"></i>导入加密题库</el-menu-item>
+            <el-menu-item index="import-url"><i class="el-icon-aim"></i>导入 URL 题库</el-menu-item>
           </el-submenu>
           <el-submenu index="library">
             <template slot="title"><i class="el-icon-notebook-2"></i><span>题库练习</span></template>
-            <el-menu-item index="all">全部题库</el-menu-item>
-            <el-menu-item index="wrong">错题题库</el-menu-item>
-            <el-menu-item index="collected">收藏题库</el-menu-item>
+            <el-menu-item index="all"><i class="el-icon-tickets"></i>全部题库</el-menu-item>
+            <el-menu-item index="wrong"><i class="el-icon-warning-outline"></i>错题题库</el-menu-item>
+            <el-menu-item index="collected"><i class="el-icon-collection"></i>收藏题库</el-menu-item>
           </el-submenu>
           <el-submenu index="exam">
             <template slot="title"><i class="el-icon-edit-outline"></i><span>备考测试</span></template>
-            <el-menu-item index="test">模拟测试</el-menu-item>
+            <el-menu-item index="test"><i class="el-icon-time"></i>模拟测试</el-menu-item>
           </el-submenu>
           <el-submenu index="manage">
             <template slot="title"><i class="el-icon-setting"></i><span>题库管理</span></template>
-            <el-menu-item index="edit">编辑题目</el-menu-item>
-            <el-menu-item index="reset">重置进度</el-menu-item>
+            <el-menu-item index="edit"><i class="el-icon-edit-outline"></i>编辑题目</el-menu-item>
+            <el-menu-item index="reset"><i class="el-icon-s-claim"></i>重置进度</el-menu-item>
           </el-submenu>
           <el-submenu index="prefs">
             <template slot="title"><i class="el-icon-s-custom"></i><span>偏好与帮助</span></template>
-            <el-menu-item index="settings">设置</el-menu-item>
-            <el-menu-item index="help">说明</el-menu-item>
+            <el-menu-item index="settings"><i class="el-icon-set-up"></i>设置</el-menu-item>
+            <el-menu-item index="help"><i class="el-icon-question"></i>使用说明</el-menu-item>
           </el-submenu>
         </el-menu>
       </el-card>
