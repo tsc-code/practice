@@ -749,7 +749,7 @@ body.app-dark .el-alert__description{color:#cbd5e1}
         <el-divider class="q-divider"></el-divider>
 
         <!-- 题干 -->
-        <p class="q-text">{{ q.题目内容 }}</p>
+        <p class="q-text" v-html="q.题目内容"></p>
         <img v-if="q.图片路径" :src="q.图片路径" class="q-image" alt="题目图片">
 
         <!-- 选项区：单选 / 多选 -->
