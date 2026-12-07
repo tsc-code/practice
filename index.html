@@ -649,31 +649,31 @@ body.app-dark .el-alert__description{color:#cbd5e1}
     <!-- 左侧菜单（桌面端） -->
     <aside class="app-aside">
       <el-card shadow="never" class="side-card" :body-style="{ padding: '8px' }">
-        <div class="aside-title"><i class="el-icon-notebook-2"></i> 菜单导航</div>
+        <div class="aside-title"><i class="el-icon-s-platform" style="color: #2d86e3"></i> 菜单导航</div>
         <el-menu class="side-menu" :default-active="activeFilter" :default-openeds="['library']" @select="onMenuSelect">
           <el-submenu index="import">
-            <template slot="title"><i class="el-icon-download"></i><span>题库导入</span></template>
-            <el-menu-item index="import-enc"><i class="el-icon-lock"></i>导入加密题库</el-menu-item>
-            <el-menu-item index="import-local"><i class="el-icon-box"></i>导入本地题库</el-menu-item>
-            <el-menu-item index="import-url"><i class="el-icon-aim"></i>导入 URL 题库</el-menu-item>
+            <template slot="title"><i class="el-icon-download" style="color: #2d86e3"></i><span>题库导入</span></template>
+            <el-menu-item index="import-enc"><i class="el-icon-lock"></i>密文题库</el-menu-item>
+            <el-menu-item index="import-local"><i class="el-icon-box"></i>明文题库</el-menu-item>
+            <el-menu-item index="import-url"><i class="el-icon-aim"></i>远程题库</el-menu-item>
           </el-submenu>
           <el-submenu index="library">
-            <template slot="title"><i class="el-icon-notebook-2"></i><span>题库练习</span></template>
-            <el-menu-item index="all"><i class="el-icon-tickets"></i>全部题库</el-menu-item>
-            <el-menu-item index="wrong"><i class="el-icon-warning-outline"></i>错题题库</el-menu-item>
-            <el-menu-item index="collected"><i class="el-icon-collection"></i>收藏题库</el-menu-item>
+            <template slot="title"><i class="el-icon-notebook-2" style="color: #2d86e3"></i><span>题库练习</span></template>
+            <el-menu-item index="all"><i class="el-icon-tickets" style="color: #2d86e3"></i>全部题库</el-menu-item>
+            <el-menu-item index="wrong"><i class="el-icon-warning-outline" style="color: #F56C6C"></i>错题题库</el-menu-item>
+            <el-menu-item index="collected"><i class="el-icon-collection" style="color: #f3a331"></i>收藏题库</el-menu-item>
           </el-submenu>
           <el-submenu index="exam">
-            <template slot="title"><i class="el-icon-mobile"></i><span>备考测试</span></template>
+            <template slot="title"><i class="el-icon-mobile" style="color: #2d86e3"></i><span>备考测试</span></template>
             <el-menu-item index="test"><i class="el-icon-time"></i>模拟测试</el-menu-item>
           </el-submenu>
           <el-submenu index="manage">
-            <template slot="title"><i class="el-icon-setting"></i><span>题库管理</span></template>
+            <template slot="title"><i class="el-icon-setting" style="color: #2d86e3"></i><span>题库管理</span></template>
             <el-menu-item index="edit"><i class="el-icon-edit-outline"></i>编辑题目</el-menu-item>
             <el-menu-item index="reset"><i class="el-icon-s-claim"></i>重置进度</el-menu-item>
           </el-submenu>
           <el-submenu index="prefs">
-            <template slot="title"><i class="el-icon-s-custom"></i><span>偏好与帮助</span></template>
+            <template slot="title"><i class="el-icon-s-custom" style="color: #2d86e3"></i><span>偏好与帮助</span></template>
             <el-menu-item index="settings"><i class="el-icon-set-up"></i>设置</el-menu-item>
             <el-menu-item index="help"><i class="el-icon-question"></i>使用说明</el-menu-item>
           </el-submenu>
@@ -877,31 +877,31 @@ body.app-dark .el-alert__description{color:#cbd5e1}
   </div>
 
   <!-- ==================== 抽屉：移动端菜单 ==================== -->
-  <el-drawer title="菜单导航" :visible.sync="showMenuDrawer" direction="ltr" size="60%">
+  <el-drawer title="📋 菜单导航" :visible.sync="showMenuDrawer" direction="ltr" size="60%">
     <el-menu class="drawer-menu" :default-active="activeFilter" :default-openeds="['library']" @select="onMenuSelect">
       <el-submenu index="import">
-        <template slot="title"><i class="el-icon-download"></i><span>题库导入</span></template>
-        <el-menu-item index="import-enc"><i class="el-icon-lock"></i>导入加密题库</el-menu-item>
-        <el-menu-item index="import-local"><i class="el-icon-box"></i>导入本地题库</el-menu-item>
-        <el-menu-item index="import-url"><i class="el-icon-aim"></i>导入 URL 题库</el-menu-item>
+        <template slot="title"><i class="el-icon-download" style="color: #2d86e3"></i><span>题库导入</span></template>
+        <el-menu-item index="import-enc"><i class="el-icon-lock"></i>密文题库</el-menu-item>
+        <el-menu-item index="import-local"><i class="el-icon-box"></i>明文题库</el-menu-item>
+        <el-menu-item index="import-url"><i class="el-icon-aim"></i>远程题库</el-menu-item>
       </el-submenu>
       <el-submenu index="library">
-        <template slot="title"><i class="el-icon-notebook-2"></i><span>题库练习</span></template>
-        <el-menu-item index="all"><i class="el-icon-tickets"></i>全部题库</el-menu-item>
-        <el-menu-item index="wrong"><i class="el-icon-warning-outline"></i>错题题库</el-menu-item>
-        <el-menu-item index="collected"><i class="el-icon-collection"></i>收藏题库</el-menu-item>
+        <template slot="title"><i class="el-icon-notebook-2" style="color: #2d86e3"></i><span>题库练习</span></template>
+        <el-menu-item index="all"><i class="el-icon-tickets" style="color: #2d86e3"></i>全部题库</el-menu-item>
+        <el-menu-item index="wrong"><i class="el-icon-warning-outline" style="color: #F56C6C"></i>错题题库</el-menu-item>
+        <el-menu-item index="collected"><i class="el-icon-collection" style="color: #f3a331"></i>收藏题库</el-menu-item>
       </el-submenu>
       <el-submenu index="exam">
-        <template slot="title"><i class="el-icon-mobile"></i><span>备考测试</span></template>
+        <template slot="title"><i class="el-icon-mobile" style="color: #2d86e3"></i><span>备考测试</span></template>
         <el-menu-item index="test"><i class="el-icon-time"></i>模拟测试</el-menu-item>
       </el-submenu>
       <el-submenu index="manage">
-        <template slot="title"><i class="el-icon-setting"></i><span>题库管理</span></template>
+        <template slot="title"><i class="el-icon-setting" style="color: #2d86e3"></i><span>题库管理</span></template>
         <el-menu-item index="edit"><i class="el-icon-edit-outline"></i>编辑题目</el-menu-item>
         <el-menu-item index="reset"><i class="el-icon-s-claim"></i>重置进度</el-menu-item>
       </el-submenu>
       <el-submenu index="prefs">
-        <template slot="title"><i class="el-icon-s-custom"></i><span>偏好与帮助</span></template>
+        <template slot="title"><i class="el-icon-s-custom" style="color: #2d86e3"></i><span>偏好与帮助</span></template>
         <el-menu-item index="settings"><i class="el-icon-set-up"></i>设置</el-menu-item>
         <el-menu-item index="help"><i class="el-icon-question"></i>说明</el-menu-item>
       </el-submenu>
@@ -1018,7 +1018,7 @@ body.app-dark .el-alert__description{color:#cbd5e1}
     <el-tabs value="first">
       <el-tab-pane label="快速上手" name="first">
         <el-steps direction="vertical" :active="4" space="80px" style="margin-top:8px">
-          <el-step title="导入题库" description="支持 Excel / CSV 文件，或使用加密题库与 URL 导入"></el-step>
+          <el-step title="导入题库" description="支持 Excel / CSV 文件，或使用加密题库与 远程题库URL导入"></el-step>
           <el-step title="开始刷题" description="选择题型分类后逐题作答，提交后即可查看解析"></el-step>
           <el-step title="错题强化" description="错题自动归集，可设置连续答对次数进行强化训练"></el-step>
           <el-step title="模拟测试" description="按题型配置抽题与分值，交卷后可查看成绩与错题解析"></el-step>
@@ -1026,12 +1026,10 @@ body.app-dark .el-alert__description{color:#cbd5e1}
       </el-tab-pane>
       <el-tab-pane label="题库格式" name="second">
         <p style="font-size:13px;line-height:1.9;color:#606266">
-          Excel 需包含列：<b>题目内容、选项1~选项6、答案、题目类型、题目类目、解析</b>。<br>
-          题目类型取值：single / multiple / judge / fill / essay。<br>
-          答案填写：单多选填选项序号，判断填 1（正确）或 0（错误），填空多空用逗号分隔。
+          明文题库为xlsx格式Excel文件,密文题库为json/enc/txt格式的文件,密文题库导入时需要输入密码。
         </p>
       </el-tab-pane>
-      <el-tab-pane label="快捷键" name="third">
+      <el-tab-pane label="快捷键(PC端)" name="third">
         <el-descriptions :column="1" border size="small">
           <el-descriptions-item label="A ~ F">快速选择对应选项</el-descriptions-item>
           <el-descriptions-item label="Enter">提交答案</el-descriptions-item>
@@ -1040,7 +1038,7 @@ body.app-dark .el-alert__description{color:#cbd5e1}
       </el-tab-pane>
     </el-tabs>
     <span slot="footer">
-      <el-button type="primary" @click="showHelp = false">我知道了</el-button>
+      <el-button type="primary" @click="showHelp = false">知道了</el-button>
     </span>
   </el-dialog>
 
