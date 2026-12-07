@@ -1573,15 +1573,19 @@ new Vue({
           confirmButtonText: '解密导入',
           cancelButtonText: '取消',
           inputType: 'password',
-          inputPlaceholder: '请输入密码'
+          inputPlaceholder: '请输入密码',
+          inputValidator: function (val) { return !!(val && String(val).trim()) || '请输入密码后再导入'; },
+          inputErrorMessage: '请输入密码后再导入'
         }).then(function (res) {
-          if (!res || !res.value) return;
+          if (!res || !res.value || !String(res.value).trim()) {
+            self.$message.warning('请输入密码后再导入');
+            return;
+          }
           try {
             var arr = self.decryptBankText(text, res.value);
             var questions = self.normalizeImported(arr);
             if (!questions.length) { self.$message.error('解密成功但未解析到题目'); return; }
             self.applyBank(questions, file.name || '加密题库');
-            self.$message.success('成功导入加密题库，共 ' + questions.length + ' 题');
           } catch (err) {
             self.$message.error('导入失败：' + err.message);
           }
@@ -1758,8 +1762,9 @@ new Vue({
       return list;
     },
 
-    /* 应用新题库：计算指纹、恢复进度、重置状态 */
+    /* 应用新题库：计算指纹、恢复 AI 解析、询问是否恢复历史进度 */
     applyBank: function (questions, fileName) {
+      var self = this;
       this.questions = questions;
       this.currentFileName = fileName || '导入的题库';
       this.bankFingerprint = computeFingerprint(questions);
@@ -1771,14 +1776,83 @@ new Vue({
       this.collections = [];
       this.wrongReinforce = {};
 
-      var all = loadAllBanks();
-      var saved = all[this.bankFingerprint];
-      if (saved) {
-        this.questionStatus = saved.status || {};
-        this.collections = saved.collected || [];
-        this.wrongReinforce = saved.wrongReinforce || {};
+      /* 应用本地已确认的 AI 解析（覆盖 Excel 中的旧解析） */
+      this.applyBankNotes(questions, this.bankFingerprint);
+
+      var saved = loadAllBanks()[this.bankFingerprint];
+      if (!saved) { this.restoreAnswerState(); return; }
+
+      var answeredCount = Object.keys(saved.status || {}).length;
+      var collectCount = (saved.collected || []).length;
+      if (!answeredCount && !collectCount) { this.restoreAnswerState(); return; }
+
+      /* 检测到该题库有历史进度 → 询问用户 */
+      this.$confirm(
+              '原文件：' + (saved.fileName || '未知') + '<br>' +
+              '题库规模：' + saved.questionCount + ' 题<br>' +
+              '已作答：' + answeredCount + ' 题<br>' +
+              '已收藏：' + collectCount + ' 题',
+              '检测到该题库有历史进度',
+              {
+                type: 'info',
+                confirmButtonText: '恢复进度',
+                cancelButtonText: '从零开始',
+                distinguishCancelAndClose: false,
+                dangerouslyUseHTMLString: true // 关键配置
+              }
+      ).then(function () {
+        self.questionStatus = saved.status || {};
+        self.collections = saved.collected || [];
+        self.wrongReinforce = saved.wrongReinforce || {};
+        self.restoreAnswerState();
+        self.$message.success('已恢复上次进度');
+      }).catch(function () {
+        /* 从零开始：清空该题库的旧进度 */
+        var all = loadAllBanks();
+        delete all[self.bankFingerprint];
+        saveAllBanks(all);
+        self.restoreAnswerState();
+        self.$message.info('已从零开始，旧进度已清除');
+      });
+    },
+    /* 应用本地已确认的 AI 解析：与 Excel 一致的条目清理，不一致的覆盖 */
+    applyBankNotes: function (questions, fp) {
+      if (!fp) return;
+      var all = this.loadAllNotes();
+      var entry = all[fp];
+      if (!entry || !entry.notes) return;
+
+      var remaining = {};
+      var applied = 0;
+      Object.keys(entry.notes).forEach(function (numStr) {
+        var idx = parseInt(numStr, 10) - 1;
+        if (isNaN(idx) || idx < 0 || idx >= questions.length) return;
+        var lsText = String(entry.notes[numStr] || '').trim();
+        if (!lsText) return;
+        var xlsxText = String(questions[idx].解析 || '').trim();
+        if (xlsxText === lsText) return;   /* 一致 → 无需保留 */
+        questions[idx].解析 = lsText;      /* 不一致 → 本地解析优先 */
+        applied++;
+        remaining[numStr] = lsText;
+      });
+
+      if (Object.keys(remaining).length) {
+        entry.notes = remaining;
+        entry.updatedAt = Date.now();
+        all[fp] = entry;
+        this.saveAllNotes(all);
+      } else {
+        delete all[fp];
+        this.saveAllNotes(all);
       }
-      this.restoreAnswerState();
+      if (applied) console.log('已恢复 ' + applied + ' 条本地 AI 解析');
+    },
+    /* 读取全部题库的 AI 解析记录 */
+    loadAllNotes: function () {
+      try {
+        var s = localStorage.getItem(NOTE_STORE_KEY);
+        return s ? (JSON.parse(s) || {}) : {};
+      } catch (e) { return {}; }
     },
 
     /* ---------- 进度持久化 ---------- */
@@ -2017,7 +2091,10 @@ new Vue({
       this.$prompt('请输入 .xlsx / .csv 文件的完整 URL', 'URL 导入题库', {
         confirmButtonText: '下载导入',
         cancelButtonText: '取消',
-        inputPlaceholder: 'https://example.com/questions.xlsx'
+        inputPlaceholder: 'https://example.com/questions.xlsx',
+        /* 密码为空时不关闭弹窗，输入框下方直接给出提示 */
+        inputValidator: function (val) { return !!(val && String(val).trim()) || '请输入URL后再导入'; },
+        inputErrorMessage: '请输入URL后再导入'
       }).then(function (res) {
         if (!res || !res.value) return;
         self.downloadAndImport(res.value.trim());
@@ -2360,7 +2437,6 @@ new Vue({
       }else{
         this.showMenuDrawer = true; 
       }
-      console.log(this.showMenuDrawer);
     }
   }
 });
