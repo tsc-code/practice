@@ -1,16 +1,4 @@
 <!DOCTYPE html>
-<!--
-  ============================================================
-  复习助手 · 采用 Element UI 设计（单文件 / 静态预览）
-  ------------------------------------------------------------
-  说明：
-  1. 本文件用于 UI 方案预览，已对接真实业务逻辑；
-  2. 采用 Element UI 2.15 组件 + 自定义响应式样式；
-  3. 桌面端：左侧菜单 + 主内容 + 右侧题号导航（三栏）；
-     移动端：顶部精简栏 + 单栏内容 + 底部固定操作栏 + 抽屉导航；
-  4. 预览用的轻量交互（切题 / 选项高亮 / 提交显示解析）仅为演示效果。
-  ============================================================
--->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -528,6 +516,37 @@ body.app-dark .el-table th{background:#243449;color:#e2e8f0}
 body.app-dark .el-table td,body.app-dark .el-table th{border-bottom-color:#334155}
 body.app-dark .el-table::before{background-color:#334155}
 body.app-dark .el-table--border,body.app-dark .el-table--border td,body.app-dark .el-table--border th{border-color:#334155}
+
+/* 表格斑马条适配暗色主题 */
+body.app-dark .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell,
+body.app-dark .el-table__body tr.hover-row > td.el-table__cell,
+body.app-dark .el-table__body tr.hover-row.el-table__row--striped > td.el-table__cell {
+  background-color: #243449 !important;
+}
+body.app-dark .el-table__body tr.current-row > td.el-table__cell {
+  background-color: rgba(64, 158, 255, 0.12) !important;
+}
+
+/* dialog 内容区滚动条适配暗色主题 */
+body.app-dark .el-dialog__body {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 #1e293b;
+}
+body.app-dark .el-dialog__body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+body.app-dark .el-dialog__body::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+body.app-dark .el-dialog__body::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+body.app-dark .el-dialog__body::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
 body.app-dark .explain-card{background:rgba(245,108,108,.1)!important;border-color:rgba(245,108,108,.28)!important}
 body.app-dark .explain-body{color:#cbd5e1}
 body.app-dark .explain-body b{color:#e2e8f0}
