@@ -1597,7 +1597,12 @@ new Vue({
 
     /* 解密加密题库：AES(OpenSSL 格式) → JSON 数组 */
     decryptBankText: function (text, pwd) {
-      var dec = CryptoJS.AES.decrypt(String(text).trim(), String(pwd)).toString(CryptoJS.enc.Utf8);
+      var dec = "";
+      try {
+        dec = CryptoJS.AES.decrypt(String(text).trim(), String(pwd)).toString(CryptoJS.enc.Utf8);
+      } catch (e) {
+        throw new Error('密码错误或文件已损坏');
+      }
       if (!dec) throw new Error('密码错误或文件已损坏');
       var arr = JSON.parse(dec);
       if (!Array.isArray(arr)) throw new Error('文件内容格式不正确');
