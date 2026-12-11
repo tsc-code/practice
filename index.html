@@ -1140,7 +1140,7 @@ body.app-dark .el-alert__description{color:#cbd5e1}
 /* ==================== 常量与工具 ==================== */
 var BANK_STORE_KEY = '刷题助手_题库状态';
 var BANK_MAX = 10;
-
+var NOTE_STORE_KEY = '刷题助手_ai_notes';
 var TYPE_LABEL = {
   single: '单选题', multiple: '多选题', judge: '判断题',
   fill: '填空题', essay: '简答题'
@@ -2093,13 +2093,14 @@ new Vue({
     /* 弹出输入框，获取远程题库地址 */
     importFromUrl: function () {
       var self = this;
-      this.$prompt('请输入 .xlsx / .csv 文件的完整 URL', 'URL 导入题库', {
+      this.$prompt('请输入题库文件的完整 URL', 'URL 导入题库', {
         confirmButtonText: '下载导入',
         cancelButtonText: '取消',
-        inputPlaceholder: 'https://example.com/questions.xlsx',
+        inputPlaceholder: 'https://example.com/xxx',
         /* 密码为空时不关闭弹窗，输入框下方直接给出提示 */
         inputValidator: function (val) { return !!(val && String(val).trim()) || '请输入URL后再导入'; },
-        inputErrorMessage: '请输入URL后再导入'
+        inputErrorMessage: '请输入URL后再导入',
+        inputValue: 'https://tsc-code.github.io/practice/db_202612.json'
       }).then(function (res) {
         if (!res || !res.value) return;
         self.downloadAndImport(res.value.trim());
@@ -2127,25 +2128,86 @@ new Vue({
         }
         var controller = new AbortController();
         var timer = setTimeout(function () { controller.abort(); }, 30000);
+
         fetch(proxies[idx], { signal: controller.signal })
-          .then(function (r) {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.arrayBuffer();
-          })
-          .then(function (buf) {
-            clearTimeout(timer);
-            var isCsv = /\.csv(\?|$)/i.test(url);
-            var bytes = new Uint8Array(buf);
-            if (!isCsv && (bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4B || bytes[2] !== 0x03 || bytes[3] !== 0x04)) {
-              throw new Error('NOT_EXCEL');
-            }
-            var name = '远程题库.xlsx';
-            try { name = decodeURIComponent(url.split('/').pop().split('?')[0]) || name; } catch (e) {}
-            var file = new File([buf], name, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-            loading.close();
-            self.importFile(file);
-          })
-          .catch(function () { clearTimeout(timer); tryAt(idx + 1); });
+                .then(function (r) {
+                  if (!r.ok) throw new Error('HTTP ' + r.status);
+                  var contentType = (r.headers.get('content-type') || '').toLowerCase();
+                  return r.arrayBuffer().then(function (buf) {
+                    return { buf: buf, contentType: contentType };
+                  });
+                })
+                .then(function (result) {
+                  clearTimeout(timer);
+                  var buf = result.buf;
+                  var bytes = new Uint8Array(buf);
+                  // 提取文件名兜底
+                  var name = '远程题库';
+                  try {
+                    name = decodeURIComponent(url.split('/').pop().split('?')[0]) || name;
+                  } catch (e) {}
+
+                  // 1.嗅探xlsx二进制 PK头
+                  if (bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4B && bytes[2] === 0x03 && bytes[3] === 0x04) {
+                    var fileXlsx = new File([buf], name, {
+                      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+                    });
+                    loading.close();
+                    self.importFile(fileXlsx);
+                    return;
+                  }
+
+                  // 2.转文本，用于检测HTML页面、尝试解密密文题库
+                  var textDecoder = new TextDecoder('utf-8', { fatal: false });
+                  var text = textDecoder.decode(bytes);
+
+                  // 判断返回是HTML预览页面，直接失败，不再继续代理重试
+                  if(text.trim().startsWith('<!DOCTYPE') || text.trim().startsWith('<html')){
+                    throw new Error('HTML_PREVIEW_PAGE');
+                  }
+
+                  // 3.尝试当做加密题库解密：复用本地导入decryptBankText逻辑
+                  self.$prompt('请输入加密题库密码', '导入加密题库', {
+                    confirmButtonText: '解密导入',
+                    cancelButtonText: '取消',
+                    inputType: 'password',
+                    inputPlaceholder: '如为明文题库，请直接点取消',
+                    inputValidator: function (val) { return true; }
+                  }).then(function(resPwd){
+                    // 用户输入密码，尝试解密
+                    let pwd = String(resPwd.value || '').trim();
+                    try {
+                      let arr = self.decryptBankText(text, pwd);
+                      let questions = self.normalizeImported(arr);
+                      if(!questions.length){
+                        self.$message.error('解密成功，但未解析到题目');
+                        return;
+                      }
+                      loading.close();
+                      self.applyBank(questions, name);
+                    }catch(errDecrypt){
+                      // 解密异常，当做普通文本明文文件，交给importFile处理(csv等)
+                      let fileNormal = new File([buf], name);
+                      loading.close();
+                      self.importFile(fileNormal);
+                    }
+                  }).catch(function(){
+                    // 用户点击取消弹窗 → 当做明文文件处理
+                    var fileNormal = new File([buf], name);
+                    loading.close();
+                    self.importFile(fileNormal);
+                  });
+
+                })
+                .catch(function (err) {
+                  clearTimeout(timer);
+                  if(err.message === 'HTML_PREVIEW_PAGE'){
+                    loading.close();
+                    self.$alert('获取到的是网页预览页面，并非题库文件。请手动下载文件后使用本地导入。', '导入失败', { confirmButtonText: '知道了' });
+                    return;
+                  }
+                  tryAt(idx + 1);
+                });
       };
       tryAt(0);
     },
