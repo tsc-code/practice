@@ -2016,7 +2016,12 @@ new Vue({
       var vm = this;
       if (!q || !q.答案) return '';
       if (q.题目类型 === 'judge') return q.答案[0] === '1' ? '正确' : '错误';
-      if (q.题目类型 === 'fill' || q.题目类型 === 'essay') return q.答案.join(' / ');
+      if (q.题目类型 === 'essay') return q.答案.join(' / ');
+      if (q.题目类型 === 'fill') {
+        return q.答案.map(function (k) {
+          return vm.optionText(q, k);
+        }).join(' / ');
+      };
       return q.答案.map(function (k) {
         return k + '. ' + vm.optionText(q, k);
       }).join('；');
