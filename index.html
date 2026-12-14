@@ -641,20 +641,20 @@ body.app-dark .el-alert__description{color:#cbd5e1}
       </div>
       <div class="header-actions">
         <!-- 移动端：菜单导航 -->
-        <el-button class="only-mobile" size="mini" circle icon="el-icon-s-unfold" title="菜单" @click="showMenuDrawer = true"></el-button>
+        <el-button class="only-mobile" type="primary" size="mini" circle icon="el-icon-s-unfold" title="菜单" @click="showMenuDrawer = true"></el-button>
         <!-- 移动端：使用说明 -->
-        <el-button class="only-mobile" size="mini" circle icon="el-icon-question" title="使用说明" @click="showHelp = true"></el-button>
+        <el-button class="only-mobile" type="primary" size="mini" circle icon="el-icon-question" title="使用说明" @click="showHelp = true"></el-button>
         <!-- 移动端：题号导航 -->
-        <el-button class="only-mobile" size="mini" circle icon="el-icon-s-grid" title="题号" @click="showNavDrawer = true"></el-button>
+        <el-button class="only-mobile" type="primary" size="mini" circle icon="el-icon-s-grid" title="题号" @click="showNavDrawer = true"></el-button>
         <!-- 桌面端：主题 / 设置 / 说明 -->
         <el-tooltip content="切换主题" placement="bottom">
-          <el-button class="only-desktop" size="mini" circle icon="el-icon-sunny" @click="toggleTheme"></el-button>
+          <el-button class="only-desktop" type="primary" size="mini" circle icon="el-icon-sunny" @click="toggleTheme"></el-button>
         </el-tooltip>
         <el-tooltip content="设置" placement="bottom">
-          <el-button class="only-desktop" size="mini" circle icon="el-icon-setting" @click="showSettings = true"></el-button>
+          <el-button class="only-desktop" type="primary"  size="mini" circle icon="el-icon-setting" @click="showSettings = true"></el-button>
         </el-tooltip>
         <el-tooltip content="使用说明" placement="bottom">
-          <el-button class="only-desktop" size="mini" circle icon="el-icon-question" @click="showHelp = true"></el-button>
+          <el-button class="only-desktop" type="primary"  size="mini" circle icon="el-icon-question" @click="showHelp = true"></el-button>
         </el-tooltip>
         <!-- 移动端按钮已前置，此处保留桌面端操作 -->
       </div>
@@ -867,7 +867,7 @@ body.app-dark .el-alert__description{color:#cbd5e1}
     <aside class="app-right">
       <el-card shadow="never" class="nav-card" :body-style="{ padding: '16px' }">
         <div slot="header" class="nav-card-header">
-          <span><i class="el-icon-s-grid"></i> 题号导航</span>
+          <span><i class="el-icon-s-grid" style="color: #409eff;"></i> 题号导航</span>
           <el-tag size="mini" type="info">{{ filteredQuestions.length }} 题</el-tag>
         </div>
         <div class="nav-grid">
@@ -890,9 +890,9 @@ body.app-dark .el-alert__description{color:#cbd5e1}
 
   <!-- ==================== 移动端底部操作栏 ==================== -->
   <div class="mobile-bar">
-    <el-button icon="el-icon-arrow-left" @click="prevQuestion">上一题</el-button>
+    <el-button icon="el-icon-arrow-left" @click="prevQuestion" type="primary" plain>上一题</el-button>
     <el-button type="primary" class="mb-main" icon="el-icon-check" @click="submitAnswer">提交答案</el-button>
-    <el-button @click="nextQuestion">下一题</el-button>
+    <el-button @click="nextQuestion" type="primary" plain>下一题<i class="el-icon-arrow-right el-icon--right"></i></el-button>
   </div>
 
   <!-- ==================== 抽屉：移动端菜单 ==================== -->
