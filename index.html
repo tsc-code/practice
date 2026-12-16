@@ -1014,7 +1014,7 @@ body.app-dark .el-alert__description{color:#cbd5e1}
       <el-table-column prop="name" label="题型" width="90"></el-table-column>
       <el-table-column label="题目数量">
         <template slot-scope="s">
-          <el-input-number v-model="s.row.count" :min="0" :max="50" size="mini"></el-input-number>
+          <el-input-number v-model="s.row.count" :min="0" :max="s.row.maxStock" size="mini"></el-input-number>
         </template>
       </el-table-column>
       <el-table-column label="每题分值">
@@ -1586,6 +1586,7 @@ new Vue({
             var questions = self.normalizeImported(arr);
             if (!questions.length) { self.$message.error('解密成功但未解析到题目'); return; }
             self.applyBank(questions, file.name || '加密题库');
+            self.testConfig = self.buildTestConfig(questions);
           } catch (err) {
             self.$message.error('导入失败：' + err.message);
           }
@@ -1693,6 +1694,7 @@ new Vue({
           if (!questions.length) { self.$message.error('未解析到有效题目，请检查表头与内容'); return; }
           self.applyBank(questions, file.name);
           self.$message.success('导入成功，共 ' + questions.length + ' 题');
+          self.testConfig = self.buildTestConfig(questions);
         } catch (err) {
           self.$message.error('解析失败：' + err.message);
         }
@@ -2509,7 +2511,50 @@ new Vue({
       }else{
         this.showMenuDrawer = true; 
       }
-    }
+    },
+    // 题型基础元配置
+    getTypeMeta() {
+      return {
+        single: { name: '单选题', defaultScore: 2 },
+        multiple: { name: '多选题', defaultScore: 3 },
+        judge: { name: '判断题', defaultScore: 1 },
+        fill: { name: '填空题', defaultScore: 4 },
+        essay: { name: '简答题', defaultScore: 5 }
+      }
+    },
+
+    // 统计各题型库存数量
+    countQuestionTypeStock(questions) {
+      const typeMeta = this.getTypeMeta()
+      const stock = {}
+      questions.forEach(q => {
+        const t = q.题目类型
+        if (typeMeta[t]) {
+          stock[t] = (stock[t] || 0) + 1
+        }
+      })
+      return stock
+    },
+
+    // 生成 testConfig：存在的题型才加入，count 默认 0，附带最大库存
+    buildTestConfig(questions) {
+      const typeMeta = this.getTypeMeta()
+      const stock = this.countQuestionTypeStock(questions)
+      const testConfig = [];
+      for (const [type, meta] of Object.entries(typeMeta)) {
+        const total = stock[type] || 0
+        if (total > 0) {
+          testConfig.push({
+            type,
+            name: meta.name,
+            count: 0,
+            score: meta.defaultScore,
+            maxStock: total
+          })
+        }
+      }
+      return testConfig;
+    },
   }
 });
 </script>
