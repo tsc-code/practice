@@ -681,15 +681,11 @@ body.app-dark .el-alert__description{color:#cbd5e1}
             <el-menu-item index="all"><i class="el-icon-tickets" style="color: #2d86e3"></i>全部题库</el-menu-item>
             <el-menu-item index="wrong"><i class="el-icon-warning-outline" style="color: #F56C6C"></i>错题题库</el-menu-item>
             <el-menu-item index="collected"><i class="el-icon-collection" style="color: #f3a331"></i>收藏题库</el-menu-item>
+            <el-menu-item index="reset"><i class="el-icon-s-claim"></i>重置进度</el-menu-item>
           </el-submenu>
           <el-submenu index="exam">
             <template slot="title"><i class="el-icon-mobile" style="color: #2d86e3"></i><span>备考测试</span></template>
             <el-menu-item index="test"><i class="el-icon-time"></i>模拟测试</el-menu-item>
-          </el-submenu>
-          <el-submenu index="manage">
-            <template slot="title"><i class="el-icon-setting" style="color: #2d86e3"></i><span>题库管理</span></template>
-            <el-menu-item index="edit"><i class="el-icon-edit-outline"></i>编辑题目</el-menu-item>
-            <el-menu-item index="reset"><i class="el-icon-s-claim"></i>重置进度</el-menu-item>
           </el-submenu>
           <el-submenu index="prefs">
             <template slot="title"><i class="el-icon-s-custom" style="color: #2d86e3"></i><span>偏好与帮助</span></template>
@@ -909,15 +905,11 @@ body.app-dark .el-alert__description{color:#cbd5e1}
         <el-menu-item index="all"><i class="el-icon-tickets" style="color: #2d86e3"></i>全部题库</el-menu-item>
         <el-menu-item index="wrong"><i class="el-icon-warning-outline" style="color: #F56C6C"></i>错题题库</el-menu-item>
         <el-menu-item index="collected"><i class="el-icon-collection" style="color: #f3a331"></i>收藏题库</el-menu-item>
+        <el-menu-item index="reset"><i class="el-icon-s-claim"></i>重置进度</el-menu-item>
       </el-submenu>
       <el-submenu index="exam">
         <template slot="title"><i class="el-icon-mobile" style="color: #2d86e3"></i><span>备考测试</span></template>
         <el-menu-item index="test"><i class="el-icon-time"></i>模拟测试</el-menu-item>
-      </el-submenu>
-      <el-submenu index="manage">
-        <template slot="title"><i class="el-icon-setting" style="color: #2d86e3"></i><span>题库管理</span></template>
-        <el-menu-item index="edit"><i class="el-icon-edit-outline"></i>编辑题目</el-menu-item>
-        <el-menu-item index="reset"><i class="el-icon-s-claim"></i>重置进度</el-menu-item>
       </el-submenu>
       <el-submenu index="prefs">
         <template slot="title"><i class="el-icon-s-custom" style="color: #2d86e3"></i><span>偏好与帮助</span></template>
@@ -1060,54 +1052,6 @@ body.app-dark .el-alert__description{color:#cbd5e1}
       <el-button type="primary" @click="showHelp = false">知道了</el-button>
     </span>
   </el-dialog>
-
-  <!-- ==================== 弹窗：编辑题目 ==================== -->
-  <el-dialog title="编辑题目" :visible.sync="showEdit" :width="isMobile ? '92%' : '780px'" custom-class="app-dialog">
-    <el-form label-position="top" size="small">
-      <el-form-item label="题干内容">
-        <el-input type="textarea" :rows="3" v-model="editForm.content" placeholder="请输入题目内容"></el-input>
-      </el-form-item>
-      <el-row :gutter="12">
-        <el-col :span="12">
-          <el-form-item label="题目类型">
-            <el-select v-model="editForm.type" style="width:100%">
-              <el-option label="单选题" value="single"></el-option>
-              <el-option label="多选题" value="multiple"></el-option>
-              <el-option label="判断题" value="judge"></el-option>
-              <el-option label="填空题" value="fill"></el-option>
-              <el-option label="简答题" value="essay"></el-option>
-            </el-select>
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
-          <el-form-item label="题目分类">
-            <el-input v-model="editForm.category" placeholder="如：Java 基础"></el-input>
-          </el-form-item>
-        </el-col>
-      </el-row>
-      <el-form-item label="选项">
-        <div v-for="(opt, i) in editForm.options" :key="i" style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
-          <el-tag size="small" type="info">{{ (1 + i) }}</el-tag>
-          <el-input v-model="editForm.options[i]" placeholder="选项内容"></el-input>
-          <el-button size="mini" icon="el-icon-delete" circle @click="editForm.options.splice(i, 1)"></el-button>
-        </div>
-        <el-button size="mini" icon="el-icon-plus" plain type="primary" @click="editForm.options.push('')">添加选项</el-button>
-      </el-form-item>
-      <el-form-item label="正确答案">
-        <i class="el-icon-info">如：1 或 1,2,3</i>
-        <el-input v-model="editForm.answer" placeholder="如：1 或 1,2,3"></el-input>
-      </el-form-item>
-      <el-form-item label="题目解析">    
-        <span style="margin-left:4px">解析内容（可选）</span>
-        <el-input type="textarea" :rows="2" v-model="editForm.analysis" placeholder="请输入解析"></el-input>
-      </el-form-item>
-    </el-form>
-    <span slot="footer">
-      <el-button @click="showEdit = false">取消</el-button>
-      <el-button type="primary" @click="saveEdit">保存修改</el-button>
-    </span>
-  </el-dialog>
-
   <!-- ==================== 弹窗：AI 解析 ==================== -->
   <el-dialog title="AI 智能解析" :visible.sync="showAi" :width="isMobile ? '92%' : '560px'" custom-class="app-dialog">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
@@ -1341,9 +1285,6 @@ new Vue({
         { type: 'fill', name: '填空题', count: 2, score: 4 },
         { type: 'essay', name: '简答题', count: 1, score: 5 }
       ],
-
-      /* 编辑题目表单 */
-      editForm: { content: '', type: 'single', category: '', options: ['', ''], answer: '', analysis: '' },
 
       saveTimer: null,
       autoSubmitTimer: null
@@ -2290,7 +2231,7 @@ new Vue({
     /* 重置当前题库进度 */
     resetProgress: function () {
       var self = this;
-      this.$confirm('确定清空当前题库的答题进度和收藏吗？（其他题库的进度不受影响）', '提示', {
+      this.$confirm('确定清空当前题库的答题进度吗？（错题与收藏将一并清空,其他题库的进度不受影响）', '提示', {
         type: 'warning', confirmButtonText: '确定', cancelButtonText: '取消'
       }).then(function () {
         self.questionStatus = {};
@@ -2366,39 +2307,6 @@ new Vue({
     },
 
     reloadAi: function () { this.analyzeAI(); },
-
-    /* ---------- 编辑题目 ---------- */
-    openEdit: function () {
-      var q = this.q;
-      if (!q || !q._id) { this.$message.warning('请先导入题库'); return; }
-      this.editForm = {
-        content: q.题目内容 || '',
-        type: q.题目类型 || 'single',
-        category: q.题目类目 || '',
-        options: Object.keys(q.选项 || {}).map(function (k) { return q.选项[k]; }),
-        answer: (q.答案 || []).join(','),
-        analysis: q.解析 || ''
-      };
-      this._editId = q._id;
-      this.showEdit = true;
-    },
-
-    saveEdit: function () {
-      var q = this.questions.find(function (it) { return it._id === this._editId; }, this);
-      if (!q) { this.showEdit = false; return; }
-      var f = this.editForm;
-      q.题目内容 = f.content;
-      q.题目类型 = f.type;
-      q.题目类目 = f.category || '默认分类';
-      q.解析 = f.analysis;
-      var opts = {};
-      f.options.forEach(function (v, i) { if (String(v).trim()) opts[String(i + 1)] = String(v).trim(); });
-      q.选项 = opts;
-      q.答案 = parseAnswers(f.answer, f.type);
-      this.showEdit = false;
-      this.$message.success('题目已更新');
-      this.$nextTick(this.clampIndex);
-    },
 
     /* ---------- 模拟测试 ---------- */
     openTest: function () { this.showTest = true; },
