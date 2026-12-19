@@ -38,6 +38,7 @@ body{
   font-size:14px;
   line-height:1.5;
   overflow-x:hidden;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
 }
 h1,h2,h3,h4,p{margin:0}
 button{font-family:inherit}
@@ -347,18 +348,30 @@ body.app-dark .app-right .nav-cell.current{
 }
 
 /* ==================== 移动端底部操作栏 ==================== */
+/* ==================== 移动端底部操作栏 ==================== */
 .mobile-bar{
   position:fixed;left:0;right:0;bottom:0;z-index:150;
-  display:none;align-items:center;gap:10px;
-  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.97);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-top:1px solid var(--border);
   box-shadow:0 -4px 20px rgba(0,0,0,.07);
+  overflow:hidden;
 }
-.mobile-bar .el-button{flex:1;height:44px;border-radius:11px;margin:0;font-size:15px;font-weight:500}
-.mobile-bar .mb-main{flex:1.6}
+/* flex:1 1 0 + min-width:0 是关键：允许子项收缩，不再被最小内容宽度顶出去 */
+.mobile-bar .el-button{
+  flex:1 1 0;min-width:0;
+  padding:0 8px;
+  height:44px;border-radius:11px;margin:0;
+  font-size:15px;font-weight:500;white-space:nowrap;
+}
+.mobile-bar .el-button > span{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.mobile-bar .mb-main{flex:1.6 1 0}
 .mobile-bar .el-button+.el-button{margin-left:0}
+.mobile-bar .el-icon--right{margin-left:3px}
+
 
 /* ==================== 页脚 ==================== */
 .app-footer{
@@ -620,6 +633,8 @@ body.app-dark .el-alert__description{color:#cbd5e1}
 @media (max-width:400px){
   .q-actions .el-button span{font-size:11px}
   .nav-grid{gap:7px}
+  .mobile-bar{gap:6px;padding-left:8px;padding-right:8px}
+  .mobile-bar .el-button{font-size:14px;padding:0 6px}
 }
 </style>
 </head>
@@ -813,9 +828,9 @@ body.app-dark .el-alert__description{color:#cbd5e1}
 
         <!-- 操作按钮（桌面端） -->
         <div class="q-footer">
-          <el-button icon="el-icon-arrow-left" @click="prevQuestion">上一题</el-button>
+          <el-button icon="el-icon-arrow-left" @click="prevQuestion" type="primary" plain>上一题</el-button>
           <el-button type="primary" icon="el-icon-check" @click="submitAnswer">提交答案</el-button>
-          <el-button @click="nextQuestion">下一题<i class="el-icon-arrow-right el-icon--right"></i></el-button>
+          <el-button @click="nextQuestion" type="primary" plain>下一题<i class="el-icon-arrow-right el-icon--right"></i></el-button>
         </div>
       </el-card>
 
