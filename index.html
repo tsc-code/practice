@@ -2021,11 +2021,13 @@ new Vue({
 
     /* ---------- 导航 ---------- */
     prevQuestion: function () {
+      if (this.questions.length == 0){ this.$message.warning('请先导入题库');return;}
       if (this.currentIndex > 0) this.currentIndex--;
       else this.$message.warning('已经是第一题了');
     },
 
     nextQuestion: function () {
+      if (this.questions.length == 0){ this.$message.warning('请先导入题库');return;}
       if (this.currentIndex < this.filteredQuestions.length - 1) this.currentIndex++;
       else this.$message.warning('已经是最后一题了');
     },
